@@ -1,0 +1,305 @@
+{% extends "tourism/base.html" %}
+
+{% block content %}
+<style>
+    .booking-shell {
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 1.4rem;
+    }
+
+    .details-card,
+    .form-card {
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 14px 34px rgba(28, 45, 77, 0.12);
+        overflow: hidden;
+        border: 1px solid #e8edf5;
+    }
+
+    .banner-image {
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+    }
+
+    .details-body {
+        padding: 1.35rem 1.45rem 1.5rem;
+    }
+
+    .location-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        border-radius: 999px;
+        padding: 0.4rem 0.8rem;
+        background: #eff5ff;
+        color: #2f5ca6;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 0.9rem;
+    }
+
+    .package-title {
+        font-size: 1.8rem;
+        line-height: 1.2;
+        margin-bottom: 0.8rem;
+    }
+
+    .package-description {
+        color: #51617f;
+        margin-bottom: 1.25rem;
+    }
+
+    .price-per-person {
+        display: flex;
+        align-items: baseline;
+        gap: 0.45rem;
+        margin-bottom: 0;
+    }
+
+    .price-per-person .amount {
+        font-size: 1.9rem;
+        font-weight: 700;
+        color: #0f316f;
+    }
+
+    .price-per-person .label {
+        color: #61708a;
+        font-weight: 600;
+    }
+
+    .form-card {
+        padding: 1.3rem;
+    }
+
+    .form-card h4 {
+        margin-bottom: 1rem;
+    }
+
+    .section-label {
+        font-weight: 700;
+        color: #1f3d72;
+        margin-bottom: 0.75rem;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #3a4b66;
+        margin-bottom: 0.35rem;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        border: 1px solid #d6dfee;
+        box-shadow: none;
+    }
+
+    .form-control:focus {
+        border-color: #4786f2;
+        box-shadow: 0 0 0 0.15rem rgba(71, 134, 242, 0.16);
+    }
+
+    .payment-panel {
+        background: #f7faff;
+        border: 1px solid #e4edfd;
+        border-radius: 14px;
+        padding: 0.9rem 0.95rem;
+        margin-top: 0.5rem;
+    }
+
+    .payment-choice {
+        margin-bottom: 0.55rem;
+    }
+
+    .payment-choice input {
+        margin-right: 0.5rem;
+    }
+
+    .total-strip {
+        margin-top: 0.9rem;
+        border-radius: 14px;
+        padding: 0.9rem 1rem;
+        background-image: linear-gradient(120deg, #e8f1ff, #eafdf9);
+        border: 1px solid #dceafc;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .total-strip .label {
+        color: #4f6280;
+        font-weight: 600;
+    }
+
+    .total-strip .value {
+        color: #0f316f;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+
+    .btn-payment {
+        width: 100%;
+        margin-top: 1rem;
+        border: none;
+        border-radius: 999px;
+        padding: 0.8rem 1rem;
+        color: #ffffff;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        background-image: linear-gradient(120deg, #1d70f7, #00a896);
+        box-shadow: 0 10px 22px rgba(18, 86, 178, 0.26);
+    }
+
+    .btn-payment:hover {
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    .auth-notice {
+        margin-top: 1rem;
+        background: #fff8ea;
+        border: 1px solid #f7dfb1;
+        border-radius: 12px;
+        color: #6e5321;
+        padding: 0.7rem 0.85rem;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 991px) {
+        .booking-shell {
+            grid-template-columns: 1fr;
+        }
+
+        .banner-image {
+            height: 260px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .form-card,
+        .details-body {
+            padding: 1rem;
+        }
+
+        .package-title {
+            font-size: 1.45rem;
+        }
+    }
+</style>
+
+<div class="booking-shell">
+    <section class="details-card">
+        {% if package.image %}
+        <img src="{{ package.image.url }}" alt="{{ package.destination }}" class="banner-image">
+        {% else %}
+        <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=1400&q=80" alt="{{ package.destination }}" class="banner-image">
+        {% endif %}
+
+        <div class="details-body">
+            <div class="location-pill">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>{{ package.destination }}, India</span>
+            </div>
+            <h2 class="package-title">{{ package.destination }} Expedition</h2>
+            <p class="package-description">{{ package.details }}</p>
+            <p class="price-per-person">
+                <span class="amount">&#8377; {{ package.price }}</span>
+                <span class="label">per person</span>
+            </p>
+        </div>
+    </section>
+
+    <section class="form-card">
+        <h4>Complete Your Booking</h4>
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+            <div class="alert alert-danger py-2">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <div class="form-group">
+                <label for="{{ form.travel_date.id_for_label }}">Select Travel Date</label>
+                {{ form.travel_date }}
+                {% if form.travel_date.errors %}
+                <small class="text-danger d-block mt-1">{{ form.travel_date.errors|striptags }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.number_of_people.id_for_label }}">Number of People</label>
+                {{ form.number_of_people }}
+                {% if form.number_of_people.errors %}
+                <small class="text-danger d-block mt-1">{{ form.number_of_people.errors|striptags }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.name.id_for_label }}">Name</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                <small class="text-danger d-block mt-1">{{ form.name.errors|striptags }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                <small class="text-danger d-block mt-1">{{ form.email.errors|striptags }}</small>
+                {% endif %}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.phone.id_for_label }}">Phone Number</label>
+                {{ form.phone }}
+                {% if form.phone.errors %}
+                <small class="text-danger d-block mt-1">{{ form.phone.errors|striptags }}</small>
+                {% endif %}
+            </div>
+
+            <div class="payment-panel">
+                <p class="section-label mb-2">Payment Section</p>
+                <div class="payment-choice">{{ form.payment_method }}</div>
+                {% if form.payment_method.errors %}
+                <small class="text-danger d-block">{{ form.payment_method.errors|striptags }}</small>
+                {% endif %}
+            </div>
+
+            <div class="total-strip">
+                <span class="label">Total Amount</span>
+                <span class="value" id="totalAmount">&#8377; {{ package.price }}</span>
+            </div>
+
+            <button type="submit" class="btn btn-payment">Proceed to Payment</button>
+
+            {% if not user.is_authenticated %}
+            <div class="auth-notice">
+                You will be redirected to login before payment confirmation.
+            </div>
+            {% endif %}
+        </form>
+    </section>
+</div>
+
+<script>
+    (function () {
+        const pricePerPerson = parseFloat('{{ package.price }}');
+        const peopleInput = document.getElementById('{{ form.number_of_people.id_for_label }}');
+        const totalAmountEl = document.getElementById('totalAmount');
+
+        function updateTotal() {
+            const people = parseInt(peopleInput.value, 10);
+            const safePeople = Number.isNaN(people) || people < 1 ? 1 : people;
+            const total = pricePerPerson * safePeople;
+            totalAmountEl.textContent = '\u20B9 ' + total.toFixed(2);
+        }
+
+        updateTotal();
+        peopleInput.addEventListener('input', updateTotal);
+        peopleInput.addEventListener('change', updateTotal);
+    })();
+</script>
+{% endblock %}

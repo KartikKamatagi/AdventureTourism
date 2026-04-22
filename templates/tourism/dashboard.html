@@ -1,0 +1,59 @@
+{% extends "tourism/base.html" %}
+
+{% block content %}
+    <h2 class="mb-4" style="font-family: 'Montserrat', sans-serif; font-weight: 700; color: #343a40;"><i class="fas fa-tachometer-alt mr-2"></i> Your Adventure Dashboard</h2>
+    <p class="lead mb-5" style="font-family: 'Open Sans', sans-serif; color: #6c757d;">Welcome back, <span class="font-weight-bold">{{ user.username }}</span>! Here's a quick overview of your adventure journey.</p>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-80">
+                <div class="card-body">
+                    <i class="fas fa-book-open fa-3x text-primary mb-3"></i>
+                    <h5 class="card-title" style="font-weight: 600;">Total Bookings</h5>
+                    <a href="{% url 'booking_list' %}" class="btn btn-outline-primary btn-sm mt-3">View All Bookings</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-80">
+                <div class="card-body">
+                    <i class="fas fa-plane-departure fa-3x text-success mb-3"></i>
+                    <h5 class="card-title" style="font-weight: 600;">Upcoming Adventures</h5>
+                    <a href="{% url 'tour_packages' %}" class="btn btn-outline-success btn-sm mt-3">Manage Upcoming</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center h-80">
+                <div class="card-body">
+                    <i class="fas fa-heart fa-3x text-warning mb-3"></i>
+                    <h5 class="card-title" style="font-weight: 600;">Wishlist Packages</h5>
+                    <a href="{% url 'tour_packages' %}" class="btn btn-outline-warning btn-sm mt-3">Explore More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row">
+        <div class="col-12 text-center">
+            <h3 class="mb-4" style="font-family: 'Montserrat', sans-serif; font-weight: 600; color: #343a40;">Ready for a New Journey?</h3>
+            <p class="mb-4" style="font-family: 'Open Sans', sans-serif; color: #6c757d; font-size: 1.1rem;">Discover exciting new tour packages and plan your next thrilling escape.</p>
+            <a href="{% url 'tour_packages' %}" class="btn btn-primary btn-lg"><i class="fas fa-compass mr-2"></i> Find New Adventures</a>
+        </div>
+    </div>
+
+    <!-- Contact Us Page with Phone Number -->
+    <div class="container" style="max-width: 600px; margin: 60px auto; background: rgba(255,255,255,0.95); border-radius: 18px; box-shadow: 0 4px 24px rgba(44, 62, 80, 0.10); padding: 36px;">
+    <h2 style="text-align:center; color:#185a9d; margin-bottom: 24px;">Contact Us</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary" style="width:100%; border-radius: 50px; background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%); border:none;">Send Message</button>
+    </form>
+</div>
+
+{% endblock %}

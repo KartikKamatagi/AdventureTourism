@@ -1,0 +1,230 @@
+{% extends "tourism/base.html" %}
+
+{% block content %}
+    <style>
+        /* Animated gradient background for the body */
+        body {
+            background: linear-gradient(-45deg, #43cea2, #185a9d, #f7971e, #ffd200);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            font-family: 'Open Sans', sans-serif;
+        }
+        @keyframes gradientBG {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        /* Hero section glassmorphism effect */
+        .hero-section {
+            position: relative;
+            background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-blend-mode: overlay;
+            background-color: rgba(34, 49, 63, 0.45); /* keeps glassmorphism effect */
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border-radius: 16px;
+            padding: 80px 0;
+            margin-bottom: 32px;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(34, 49, 63, 0.25);
+            z-index: 1;
+            border-radius: 16px;
+        }
+        .hero-section > * {
+            position: relative;
+            z-index: 2;
+        }
+        .hero-section h1 {
+            font-size: 3rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 18px;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+            animation: fadeInDown 1s;
+        }
+        .hero-section p {
+            font-size: 1.4rem;
+            color: #f3f3f3;
+            margin-bottom: 32px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            animation: fadeInUp 1.2s;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* Adventure Card Glow & Hover */
+        .card {
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 4px 24px rgba(44, 62, 80, 0.10);
+            transition: transform 0.2s, box-shadow 0.2s;
+            overflow: hidden;
+            background: rgba(255,255,255,0.95);
+            position: relative;
+            animation: cardFadeIn 0.8s cubic-bezier(.4,0,.2,1) both;
+        }
+        .card:hover {
+            transform: translateY(-12px) scale(1.04);
+            box-shadow: 0 12px 36px rgba(44, 62, 80, 0.22), 0 0 0 4px #43cea2;
+        }
+        .card-img-top {
+            height: 220px;
+            object-fit: cover;
+            border-top-left-radius: 18px;
+            border-top-right-radius: 18px;
+            transition: filter 0.3s;
+        }
+        .card:hover .card-img-top {
+            filter: brightness(0.85) saturate(1.2);
+        }
+        .card-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #185a9d;
+            font-size: 1.3rem;
+        }
+        .card-text {
+            color: #5a6d7b;
+            font-size: 1rem;
+        }
+        .card .badge-featured {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: #ffb347;
+            color: #fff;
+            font-weight: bold;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 2px 8px rgba(255,179,71,0.15);
+            z-index: 3;
+        }
+
+        /* Button enhancements */
+        .btn-info, .btn-primary {
+            background: linear-gradient(90deg, #43cea2 0%, #185a9d 100%);
+            border: none;
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(67, 206, 162, 0.15);
+            transition: background 0.3s, box-shadow 0.3s, transform 0.2s;
+            font-size: 1.1em;
+            padding: 10px 28px;
+            border-radius: 50px;
+        }
+        .btn-info:hover, .btn-primary:hover {
+            background: linear-gradient(90deg, #185a9d 0%, #43cea2 100%);
+            box-shadow: 0 4px 16px rgba(24, 90, 157, 0.18);
+            transform: scale(1.06);
+        }
+
+        /* Section Headings with Icon */
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: #185a9d;
+            margin-bottom: 18px;
+            position: relative;
+        }
+        h2::before {
+            content: "🌍 ";
+            font-size: 1.2em;
+            vertical-align: middle;
+            margin-right: 6px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 0;
+                border-radius: 8px;
+            }
+            .card-img-top {
+                height: 160px;
+            }
+            .hero-section h1 {
+                font-size: 2rem;
+            }
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Footer styles */
+        .footer {
+            background: #2d3e50;
+            color: #fff;
+            padding: 32px 0 16px 0;
+            text-align: center;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            margin-top: 48px;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+        }
+    </style>
+    <div class="hero-section">
+        <h1>Embark on Your Next Great Adventure!</h1>
+        <p>Discover breathtaking destinations and thrilling experiences tailored just for you.</p>
+        <a href="{% url 'tour_packages' %}" class="btn btn-primary btn-lg">Explore Tour Packages <i class="fas fa-arrow-right ml-2"></i></a>
+    </div>
+
+    <h2 class="text-center mb-4" style="font-family: 'Montserrat', sans-serif; font-weight: 700; color: #343a40;">Popular Adventures Await</h2>
+    <p class="text-center mb-5" style="font-family: 'Open Sans', sans-serif; color: #6c757d; font-size: 1.1rem;">Choose your next unforgettable journey from our hand-picked selections.</p>
+
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/01/7c/db/017cdb404264c218c1f4772d6c421055.jpg" class="card-img-top" alt="Mountain Trekking">
+                <div class="card-body">
+                    <h5 class="card-title">Mountain Trekking</h5>
+                    <p class="card-text">Conquer majestic peaks and discover serene landscapes that will take your breath away.</p>
+                    <a href="{% url 'tour_packages' %}" class="btn btn-outline-primary btn-sm">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/6f/fa/d3/6ffad3730ecb8e28ec0029198b5ff3a5.jpg" class="card-img-top" alt="River Rafting">
+                <div class="card-body">
+                    <h5 class="card-title">River Rafting</h5>
+                    <p class="card-text">Experience the exhilarating thrill of rapids and refreshing waters on an unforgettable journey.</p>
+                    <a href="{% url 'tour_packages' %}" class="btn btn-outline-success btn-sm">Learn More</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <img src="https://i.pinimg.com/736x/90/04/5f/90045f92c84f7bbe211cbbb1c83aebff.jpg" class="card-img-top" alt="Desert Safari">
+                <div class="card-body">
+                    <h5 class="card-title">Desert Safari</h5>
+                    <p class="card-text">Explore vast, golden deserts and immerse yourself in unique cultural moments under the stars.</p>
+                    <a href="{% url 'tour_packages' %}" class="btn btn-outline-warning btn-sm">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="text-center mt-5">
+        <a href="{% url 'tour_packages' %}" class="btn btn-info btn-lg">View All Packages <i class="fas fa-eye ml-2"></i></a>
+    </div>
+{% endblock %}

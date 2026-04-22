@@ -1,0 +1,143 @@
+{% extends "tourism/base.html" %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <div class="card p-4 shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-center mb-4" style="font-family: 'Montserrat', sans-serif; font-weight: 700; color: #343a40;">
+                        <i class="fas fa-comment-dots mr-2"></i> Share Your Feedback for {{ package.destination }}
+                    </h2>
+                    <p class="text-center mb-5 lead" style="font-family: 'Open Sans', sans-serif; color: #6c757d;">
+                        Your insights help us improve! Please tell us about your experience with the **{{ package.destination }}** package.
+                    </p>
+
+                    <form method="post" class="needs-validation" novalidate>
+                        {% csrf_token %}
+
+                        {# Rating Input Group #}
+                        <div class="form-group mb-4">
+                            <label for="id_rating" class="font-weight-bold d-block mb-2">
+                                <i class="fas fa-star text-warning mr-1"></i> Your Rating (1-5 Stars):
+                            </label>
+                            <div class="rating-stars">
+                                {# You can replace this with a dynamic star rating component if using JavaScript/jQuery UI #}
+                                <input type="hidden" name="rating" id="id_rating" value="5"> {# Default to 5, can be changed by user interaction #}
+                                {% for i in "54321" reversed %}
+                                    <i class="far fa-star star-icon" data-rating="{{ i }}"></i>
+                                {% endfor %}
+                            </div>
+                            <small class="form-text text-muted">Click on a star to set your rating.</small>
+                            <div class="invalid-feedback">
+                                Please provide a rating between 1 and 5.
+                            </div>
+                        </div>
+
+                        {# Review Text Area #}
+                        <div class="form-group mb-5">
+                            <label for="id_review" class="font-weight-bold mb-2">
+                                <i class="fas fa-pencil-alt text-primary mr-1"></i> Your Review:
+                            </label>
+                            <textarea name="review" id="id_review" class="form-control form-control-lg" rows="6" placeholder="Share your experience, what you loved, or what could be improved..." required></textarea>
+                            <div class="invalid-feedback">
+                                Please write your review.
+                            </div>
+                        </div>
+
+                        {# Submit Button #}
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                <i class="fas fa-paper-plane mr-2"></i> Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {# Custom CSS for star rating - can be moved to base.html's style block #}
+    <style>
+        .rating-stars {
+            font-size: 2.5rem; /* Larger stars */
+            color: #ddd; /* Default grey stars */
+            cursor: pointer;
+            display: inline-block; /* Keep stars on one line */
+        }
+        .rating-stars .star-icon:hover,
+        .rating-stars .star-icon.selected {
+            color: #ffc107; /* Yellow on hover and selected */
+        }
+        .rating-stars .star-icon:hover ~ .star-icon {
+            color: #ddd; /* Reset color for stars after the hovered one */
+        }
+    </style>
+
+    {# Custom JavaScript for star rating interaction #}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const starContainer = document.querySelector('.rating-stars');
+            const stars = starContainer.querySelectorAll('.star-icon');
+            const ratingInput = document.getElementById('id_rating');
+
+            function updateStars(rating) {
+                stars.forEach(star => {
+                    if (parseInt(star.dataset.rating) <= rating) {
+                        star.classList.add('fas');
+                        star.classList.remove('far');
+                        star.classList.add('selected');
+                    } else {
+                        star.classList.remove('fas');
+                        star.classList.add('far');
+                        star.classList.remove('selected');
+                    }
+                });
+            }
+
+            // Set initial selected stars based on input value
+            updateStars(parseInt(ratingInput.value));
+
+            stars.forEach(star => {
+                star.addEventListener('click', function() {
+                    const rating = parseInt(this.dataset.rating);
+                    ratingInput.value = rating;
+                    updateStars(rating);
+                });
+
+                star.addEventListener('mouseover', function() {
+                    const hoverRating = parseInt(this.dataset.rating);
+                    stars.forEach(s => {
+                        if (parseInt(s.dataset.rating) <= hoverRating) {
+                            s.classList.add('fas');
+                            s.classList.remove('far');
+                        } else {
+                            s.classList.remove('fas');
+                            s.classList.add('far');
+                        }
+                    });
+                });
+
+                star.addEventListener('mouseout', function() {
+                    updateStars(parseInt(ratingInput.value)); // Revert to selected state
+                });
+            });
+
+            // Bootstrap form validation
+            (function() {
+                'use strict';
+                window.addEventListener('load', function() {
+                    var forms = document.getElementsByClassName('needs-validation');
+                    var validation = Array.prototype.filter.call(forms, function(form) {
+                        form.addEventListener('submit', function(event) {
+                            if (form.checkValidity() === false) {
+                                event.preventDefault();
+                                event.stopPropagation();
+                            }
+                            form.classList.add('was-validated');
+                        }, false);
+                    });
+                }, false);
+            })();
+        });
+    </script>
+{% endblock %}

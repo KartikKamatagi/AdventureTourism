@@ -1,0 +1,113 @@
+{% extends "tourism/base.html" %}
+
+{% block content %}
+<style>
+    .bookings-wrap {
+        background: #ffffff;
+        border: 1px solid #e8edf6;
+        border-radius: 18px;
+        box-shadow: 0 12px 28px rgba(19, 37, 64, 0.1);
+        overflow: hidden;
+    }
+
+    .bookings-head {
+        padding: 1.2rem 1.2rem 0.8rem;
+    }
+
+    .bookings-head h2 {
+        margin-bottom: 0.35rem;
+    }
+
+    .bookings-head p {
+        color: #61708a;
+        margin-bottom: 0;
+    }
+
+    .bookings-table th {
+        white-space: nowrap;
+        color: #38507a;
+        font-weight: 700;
+        border-top: none;
+        border-bottom: 1px solid #e7edf7;
+    }
+
+    .bookings-table td {
+        vertical-align: middle;
+        color: #42587f;
+    }
+
+    .booking-id {
+        font-weight: 700;
+        color: #163f86;
+    }
+
+    .status-pill {
+        display: inline-block;
+        padding: 0.34rem 0.72rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 700;
+    }
+
+    .status-confirmed {
+        background: #e5f7ef;
+        color: #1a7e4c;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 2.1rem 1rem;
+    }
+</style>
+
+<div class="bookings-wrap">
+    <div class="bookings-head">
+        <h2><i class="fas fa-book-open mr-2"></i>Your Adventure Bookings</h2>
+        <p>Track your upcoming travel plans and payment details.</p>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table bookings-table mb-0">
+            <thead>
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Package</th>
+                    <th>Travel Date</th>
+                    <th>People</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td class="booking-id">#{{ booking.id }}</td>
+                    <td>{{ booking.tour_package.destination }}</td>
+                    <td>{{ booking.travel_date|date:"M d, Y"|default:"-" }}</td>
+                    <td>{{ booking.number_of_people|default:1 }}</td>
+                    <td>&#8377; {{ booking.total_amount|default:booking.tour_package.price }}</td>
+                    <td>{{ booking.get_payment_method_display|default:"-" }}</td>
+                    <td>
+                        {% if booking.status == 'Confirmed' %}
+                        <span class="status-pill status-confirmed">Confirmed</span>
+                        {% else %}
+                        <span class="status-pill">{{ booking.status }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7">
+                        <div class="empty-state">
+                            <p class="mb-3">No bookings found yet.</p>
+                            <a href="{% url 'tour_packages' %}" class="btn btn-primary">Explore Tour Packages</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

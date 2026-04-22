@@ -1,0 +1,191 @@
+{% extends "tourism/base.html" %}
+
+{% block content %}
+<style>
+    .packages-header {
+        text-align: center;
+        margin-bottom: 2.25rem;
+    }
+
+    .packages-header h2 {
+        font-weight: 700;
+        margin-bottom: 0.6rem;
+    }
+
+    .packages-header p {
+        color: #61708a;
+        font-size: 1.03rem;
+    }
+
+    .modern-package-card {
+        border-radius: 18px;
+        background: #ffffff;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(18, 38, 63, 0.1);
+        border: 1px solid #edf1f8;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modern-package-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 38px rgba(18, 38, 63, 0.16);
+    }
+
+    .modern-package-card img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .modern-package-body {
+        padding: 1.2rem 1.2rem 1.35rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        flex: 1;
+    }
+
+    .package-title {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.25;
+    }
+
+    .package-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: #4e607e;
+        font-size: 0.94rem;
+    }
+
+    .package-rating {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+    }
+
+    .rating-stars {
+        --rating: 4.7;
+        --star-size: 15px;
+        --percent: calc(var(--rating) / 5 * 100%);
+        display: inline-block;
+        font-size: var(--star-size);
+        line-height: 1;
+    }
+
+    .rating-stars::before {
+        content: "\2605\2605\2605\2605\2605";
+        letter-spacing: 2px;
+        background: linear-gradient(90deg, #ffc83d var(--percent), #d7dde8 var(--percent));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .package-desc {
+        color: #4e607e;
+        font-size: 0.94rem;
+        margin: 0;
+    }
+
+    .package-footer {
+        margin-top: auto;
+        padding-top: 0.8rem;
+        border-top: 1px solid #edf1f8;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .price-tag {
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #102a5f;
+        margin: 0;
+    }
+
+    .btn-gradient {
+        border: none;
+        border-radius: 999px;
+        padding: 0.55rem 1.1rem;
+        color: #ffffff;
+        background-image: linear-gradient(120deg, #1d70f7, #0aa2a9);
+        font-weight: 600;
+        font-size: 0.92rem;
+        box-shadow: 0 8px 18px rgba(13, 83, 171, 0.25);
+    }
+
+    .btn-gradient:hover {
+        color: #ffffff;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 768px) {
+        .modern-package-card img {
+            height: 205px;
+        }
+
+        .package-meta {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.3rem;
+        }
+
+        .package-footer {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+</style>
+
+<div class="packages-header">
+    <h2><i class="fas fa-parachute-box mr-2"></i>Adventure Packages</h2>
+    <p>Choose your next escape from handpicked adventure tours.</p>
+</div>
+
+<div class="row">
+    {% for package in packages %}
+    <div class="col-lg-4 col-md-6 mb-4">
+        <article class="modern-package-card">
+            {% if package.image %}
+            <img src="{{ package.image.url }}" alt="{{ package.destination }}">
+            {% else %}
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80" alt="{{ package.destination }}">
+            {% endif %}
+
+            <div class="modern-package-body">
+                <h3 class="package-title">{{ package.destination }} Adventure</h3>
+
+                <div class="package-meta">
+                    <span><i class="fas fa-map-marker-alt mr-1 text-primary"></i>{{ package.destination }}, India</span>
+                    <span><i class="far fa-clock mr-1 text-primary"></i>{{ package.duretion|default:"Flexible" }}</span>
+                </div>
+
+                <div class="package-rating">
+                    <span class="rating-stars" style="--rating: {{ package.avg_rating|floatformat:1 }};"></span>
+                    <small class="text-muted">{{ package.avg_rating|floatformat:1 }}/5</small>
+                </div>
+
+                <p class="package-desc">{{ package.details|truncatechars:105 }}</p>
+
+                <div class="package-footer">
+                    <p class="price-tag mb-0">&#8377; {{ package.price }}</p>
+                    <a href="{% url 'book_package' package.id %}" class="btn btn-gradient">View Details</a>
+                </div>
+            </div>
+        </article>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-warning text-center">
+            No tour packages are available right now. Please check back later.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

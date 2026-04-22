@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adventure Tourism Management System</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --white-color: #ffffff;
+            --card-hover-shadow: rgba(0, 0, 0, 0.15);
+            --transition-speed: 0.3s;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--dark-color);
+            margin-bottom: 1rem;
+        }
+
+        .navbar {
+            background-color: var(--dark-color) !important;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            color: var(--white-color) !important;
+            font-weight: 700;
+            font-size: 1.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .navbar-nav .nav-link {
+            color: #adb5bd !important;
+            transition: color var(--transition-speed) ease-in-out, transform var(--transition-speed) ease;
+            margin-right: 20px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--white-color) !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            left: 0;
+            bottom: -5px;
+            transition: width var(--transition-speed) ease-in-out;
+        }
+
+        .navbar-nav .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-link.nav-link {
+            padding: 0 !important;
+            line-height: normal;
+        }
+
+        .container.mt-4 {
+            padding-top: 30px;
+        }
+
+        /* Hero Section Styling */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.8)), url('https://source.unsplash.com/1600x900/?adventure,mountains') no-repeat center center;
+            background-size: cover;
+            color: var(--white-color);
+            padding: 100px 0;
+            margin-bottom: 40px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden; /* To contain pseudo-elements if any */
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(0, 123, 255, 0.2) 0%, transparent 70%);
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.6);
+            color: var(--white-color); /* Ensure heading is white */
+        }
+
+        .hero-section p {
+            font-size: 1.45rem;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-section .btn {
+            font-size: 1.2rem;
+            padding: 14px 35px;
+            border-radius: 50px;
+            transition: all var(--transition-speed) ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .hero-section .btn:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            background-color: #0056b3; /* Darker blue on hover */
+            border-color: #0056b3;
+        }
+
+        /* Alert Messages */
+        .alert {
+            border-radius: 8px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* General Card Styling */
+        .card {
+            border: none;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+            overflow: hidden; /* For image border-radius */
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px var(--card-hover-shadow);
+        }
+
+        .card-img-top {
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            height: 220px; /* Consistent image height */
+            object-fit: cover; /* Ensures images cover the area without distortion */
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            font-weight: 700;
+            color: #343a40;
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        .card-text {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .card .btn {
+            border-radius: 30px;
+            font-weight: 600;
+            padding: 10px 20px;
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .btn-outline-primary:hover {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .btn-outline-success {
+            color: #28a745;
+            border-color: #28a745;
+        }
+        .btn-outline-success:hover {
+            background-color: #28a745;
+            color: var(--white-color);
+        }
+
+        .btn-outline-warning {
+            color: #ffc107;
+            border-color: #ffc107;
+        }
+        .btn-outline-warning:hover {
+            background-color: #ffc107;
+            color: var(--white-color);
+        }
+
+
+        /* Footer */
+        .footer {
+            background-color: var(--dark-color);
+            color: #ced4da;
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+            border-top: 1px solid #3a3f45;
+        }
+
+        .footer p {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .footer a {
+            color: #adb5bd;
+            text-decoration: none;
+            transition: color var(--transition-speed) ease;
+        }
+
+        .footer a:hover {
+            color: var(--white-color);
+            text-decoration: underline;
+        }
+
+        /* Search Bar in Navbar */
+        .search-form {
+            position: relative;
+            margin-left: auto;
+        }
+
+        .search-form .form-control {
+            border-radius: 30px;
+            border: 1px solid #495057;
+            background-color: #343a40;
+            color: var(--white-color);
+            padding-left: 40px; /* More space for icon */
+            padding-right: 15px;
+            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all var(--transition-speed) ease;
+        }
+
+        .search-form .form-control::placeholder {
+            color: #adb5bd;
+            opacity: 0.8;
+        }
+
+        .search-form .form-control:focus {
+            background-color: var(--white-color);
+            color: var(--dark-color);
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+            border-color: var(--primary-color);
+        }
+
+        .search-form .fa-search {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+            font-size: 1rem;
+            pointer-events: none; /* Allows clicks to pass through to the input */
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 991.98px) {
+            .navbar-nav {
+                margin-top: 15px;
+            }
+            .search-form {
+                margin-left: 0;
+                width: 100%;
+                margin-top: 15px;
+            }
+            .hero-section h1 {
+                font-size: 2.8rem;
+            }
+            .hero-section p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            .hero-section h1 {
+                font-size: 2.2rem;
+            }
+            .hero-section p {
+                font-size: 1rem;
+            }
+            .hero-section .btn {
+                font-size: 1rem;
+                padding: 10px 25px;
+            }
+            .card-title {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="fas fa-mountain mr-2"></i> Adventure Tourism
+        </a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                {% if user.is_authenticated %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}"><i class="fas fa-tachometer-alt mr-1"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'tour_packages' %}"><i class="fas fa-parachute-box mr-1"></i> Tour Packages</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'booking_list' %}"><i class="fas fa-book-open mr-1"></i> Bookings</a></li>
+                <li class="nav-item">
+                    <form id="logout-form" action="{% url 'logout' %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-link nav-link" style="display:inline; padding:5; border:none; background:none; color: #adb5bd !important;">
+                            <i class="fas fa-sign-out-alt mr-1"></i> Logout
+                        </button>
+                    </form>
+                </li>
+                {% else %}
+                <li class="nav-item"><a class="nav-link" href="{% url 'login' %}"><i class="fas fa-sign-in-alt mr-1"></i> Login</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'register' %}"><i class="fas fa-user-plus mr-1"></i> Register</a></li>
+                {% endif %}
+            </ul>
+            
+        </div>
+    </nav>
+    <div class="container mt-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+            <div class="hero-section">
+                <h1>Embark on Your Next Great Adventure!</h1>
+                <p>Discover breathtaking destinations and thrilling experiences tailored just for you.</p>
+                <a href="{% url 'tour_packages' %}" class="btn btn-primary btn-lg">Explore Tour Packages <i class="fas fa-arrow-right ml-2"></i></a>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://source.unsplash.com/400x250/?mountain-trekking,himalayas" class="card-img-top" alt="Mountain Trekking">
+                        <div class="card-body">
+                            <h5 class="card-title">Mountain Trekking</h5>
+                            <p class="card-text">Conquer majestic peaks and discover serene landscapes that will take your breath away.</p>
+                            <a href="#" class="btn btn-outline-primary btn-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://source.unsplash.com/400x250/?river-rafting,adventure" class="card-img-top" alt="River Rafting">
+                        <div class="card-body">
+                            <h5 class="card-title">River Rafting</h5>
+                            <p class="card-text">Experience the exhilarating thrill of rapids and refreshing waters on an unforgettable journey.</p>
+                            <a href="#" class="btn btn-outline-success btn-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <img src="https://source.unsplash.com/400x250/?desert-safari,dunes" class="card-img-top" alt="Desert Safari">
+                        <div class="card-body">
+                            <h5 class="card-title">Desert Safari</h5>
+                            <p class="card-text">Explore vast, golden deserts and immerse yourself in unique cultural moments under the stars.</p>
+                            <a href="#" class="btn btn-outline-warning btn-sm">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endblock %}
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Adventure Tourism. All rights reserved.</p>
+            <p>
+                <a href="#" class="mr-3">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
